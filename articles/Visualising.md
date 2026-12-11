@@ -15,6 +15,7 @@ The data `sir_cwna_model` provides an example of valid input to the
 plotting functions.
 
 ``` r
+
 library(ggsmc)
 data(sir_cwna_model)
 head(sir_cwna_model)
@@ -35,15 +36,14 @@ head(sir_cwna_model)
 ```
 
 This data contains the output of a particle filter (PF) applied to a
-target tracking problem. The state $x = \left( x_{1},x_{2} \right)^{T}$
-tracked using the PF is two-dimensional, consisting of the
-(one-dimensional) position and velocity of the target. The value of the
-first particle for the first target distribution is given by
-$\left( x_{1},x_{2} \right)^{T} = (3.0163,4.6682)^{T}$. In tidy format,
-this is stored on two rows of the data frame, where the `Dimension`
-column gives the index of the state `ParameterName`: e.g. in the row
-where `ParameterName=="x"` and `Dimension==2`, the `Value` column gives
-the value of $x_{2}$.
+target tracking problem. The state $`x=(x_1,x_2)^T`$ tracked using the
+PF is two-dimensional, consisting of the (one-dimensional) position and
+velocity of the target. The value of the first particle for the first
+target distribution is given by $`(x_1,x_2)^T=(3.0163,4.6682)^T`$. In
+tidy format, this is stored on two rows of the data frame, where the
+`Dimension` column gives the index of the state `ParameterName`: e.g. in
+the row where `ParameterName=="x"` and `Dimension==2`, the `Value`
+column gives the value of $`x_2`$.
 
 If you are unfamiliar with it, this way of storing data with its many
 repeated values might seem wasteful. Its strength is that this format
@@ -104,6 +104,7 @@ For an example, we look at the 20th target of the `sir_cwna_model` data
 using both a histogram and a density.
 
 ``` r
+
 plot_histogram(sir_cwna_model,
                parameter = "x",
                dimension = 1,
@@ -114,6 +115,7 @@ plot_histogram(sir_cwna_model,
 ![](Visualising_files/figure-html/histogram-1.png)
 
 ``` r
+
 plot_density(sir_cwna_model,
              parameter = "x",
              dimension = 1,
@@ -137,6 +139,7 @@ We illustrate this plot again on the 20th target of the `sir_cwna_model`
 data.
 
 ``` r
+
 plot_scatter(sir_cwna_model,
              x_parameter = "x",
              x_dimension = 1,
@@ -166,6 +169,7 @@ data to illustrate this function, showing the evolution of the PF’s
 estimate of the target position over time.
 
 ``` r
+
 plot_genealogy(sir_cwna_model,
                parameter = "x",
                dimension = 1,
@@ -205,11 +209,12 @@ alter the plot:
 To illustrate an alternative configuration of a genealogy plot, we use
 output from a different algorithm: an [SMC
 sampler](https://www.stats.ox.ac.uk/~doucet/delmoral_doucet_jasra_sequentialmontecarlosamplersJRSSB.pdf)
-applied to a sequence of targets on parameter $\theta$ that begins with
-a Gaussian distribution, and ends with a two-component mixture of
+applied to a sequence of targets on parameter $`\theta`$ that begins
+with a Gaussian distribution, and ends with a two-component mixture of
 Gaussians.
 
 ``` r
+
 data(mixture_25_particles)
 plot_genealogy(mixture_25_particles,
                parameter = "θ",
@@ -222,10 +227,10 @@ plot_genealogy(mixture_25_particles,
 
 For an SMC algorithm, due to the [resampling
 step](https://en.wikipedia.org/wiki/Particle_filter#Sequential_Importance_Resampling_(SIR))
-the index of the ancestor of particle $i$ for each target is not likely
-to be $i$. To produce a plot with lines that connect each particle with
-its ancestor, we need an additional column in the data named
-`AncestorIndex`.
+the index of the ancestor of particle $`i`$ for each target is not
+likely to be $`i`$. To produce a plot with lines that connect each
+particle with its ancestor, we need an additional column in the data
+named `AncestorIndex`.
 
 ## Time series
 
@@ -239,6 +244,7 @@ produced during a run of an [approximate Bayesian computation
 algorithm. These are contained in the data `lv_output`.
 
 ``` r
+
 data(lv_output)
 plot_time_series(lv_output,
                  parameters = c("X","Y"),
@@ -265,6 +271,7 @@ its style. We also demonstrate the ability to automatically generate a
 title for the figure.
 
 ``` r
+
 data(cwna_data)
 plot_genealogy(sir_cwna_model,
                parameter = "x",
@@ -291,6 +298,7 @@ animations (set by the `duration` argument) showing how the
 `sir_cwna_model` data changes over the sequence of 20 targets.
 
 ``` r
+
 animate_histogram(sir_cwna_model,
                   parameter = "x",
                   dimension = 1,
@@ -299,6 +307,7 @@ animate_histogram(sir_cwna_model,
 ```
 
 ``` r
+
 animate_density(sir_cwna_model,
                 parameter = "x",
                 dimension = 1,
@@ -306,6 +315,7 @@ animate_density(sir_cwna_model,
 ```
 
 ``` r
+
 animate_scatter(sir_cwna_model,
                 x_parameter = "x",
                 x_dimension = 1,
@@ -324,6 +334,7 @@ the time series to show how the population of particles evolves over
 time.
 
 ``` r
+
 data(`lv_output`)
 animate_reveal_time_series(lv_output,
                            parameters = c("X","Y"),
