@@ -31,6 +31,9 @@ plot_genealogy = function(output,
                      arrows=TRUE,
                      default_title=FALSE)
 {
+  check_required_arguments(match.call(),c("output","parameter"))
+  check_parameters_in_output(output,parameter,dimension)
+
   output_to_use = output
 
   # Either we will iterate over target or external_target

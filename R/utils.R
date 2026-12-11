@@ -82,3 +82,54 @@ integer_breaks <- function(n = 5, ...)
   }
   return(fxn)
 }
+
+# Stop with an informative error if any of the required arguments were not
+# supplied in the call to the calling function.
+check_required_arguments <- function(call, required)
+{
+  function_name = as.character(call[[1]])[length(as.character(call[[1]]))]
+  supplied = names(as.list(call))[-1]
+  missing_arguments = setdiff(required, supplied)
+  if (length(missing_arguments)>0)
+  {
+    stop(paste(function_name,": required argument(s) not supplied: ",
+               paste(missing_arguments,collapse=", "),".",sep=""),
+         call.=FALSE)
+  }
+}
+
+# Stop with an informative error if any of the requested parameters (and,
+# optionally, dimensions) are not present in tidy output.
+check_parameters_in_output <- function(output, parameters, dimensions=NULL)
+{
+  if (!("ParameterName" %in% names(output)))
+  {
+    return(invisible(NULL))
+  }
+
+  available = unique(output$ParameterName)
+  not_found = setdiff(parameters, available)
+  if (length(not_found)>0)
+  {
+    stop(paste("parameter(s) not found in output: ",paste(not_found,collapse=", "),
+               ". Available parameters are: ",paste(available,collapse=", "),".",sep=""),
+         call.=FALSE)
+  }
+
+  if (!is.null(dimensions))
+  {
+    for (i in seq_along(parameters))
+    {
+      available_dimensions = unique(output$Dimension[output$ParameterName==parameters[i]])
+      if (!(dimensions[i] %in% available_dimensions))
+      {
+        stop(paste("dimension ",dimensions[i]," of parameter ",parameters[i],
+                   " not found in output. Available dimensions are: ",
+                   paste(sort(available_dimensions),collapse=", "),".",sep=""),
+             call.=FALSE)
+      }
+    }
+  }
+
+  invisible(NULL)
+}

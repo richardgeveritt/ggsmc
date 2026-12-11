@@ -4,6 +4,7 @@ AncestorValue = Target = ExternalTarget = ParameterName = Parameter = Dimension 
 #'
 #' @param output Output from the SMC or EnK algorithm.
 #' @param parameters The parameters we wish to be on the y-axis of the line graph.
+#' @param indices (optional) A vector of the indices (values of the Dimension column) to plot, e.g. 1:50 or c(1,5,10). (default is to plot all indices)
 #' @param target (optional) The target to plot. (default is to use all targets)
 #' @param external_target (optional) The external target to plot. (default is to use all external targets, or to ignore if the column is not present)
 #' @param use_initial_points (optional) If target is not specified and this argument is TRUE, will add the initial unweighted proposed points to the output to be plotted. (default is TRUE)
@@ -17,6 +18,7 @@ AncestorValue = Target = ExternalTarget = ParameterName = Parameter = Dimension 
 #' @export
 plot_time_series = function(output,
                                   parameters,
+                                  indices=NULL,
                                   target=NULL,
                                   external_target=NULL,
                                   use_initial_points=TRUE,
@@ -27,6 +29,9 @@ plot_time_series = function(output,
                                   xlimits=NULL,
                                   ylimits=NULL)
 {
+  check_required_arguments(match.call(),c("output","parameters"))
+  check_parameters_in_output(output,parameters)
+
   if (!is.null(target) && !(target %in% output$Target))
   {
     stop('target not found in output.')
@@ -48,6 +53,24 @@ plot_time_series = function(output,
   target_parameters = target_data[[2]]
 
   output_to_use = poorman::filter(output_to_use,(ParameterName %in% parameters))
+
+  if (!is.null(indices))
+  {
+    if (!is.numeric(indices))
+    {
+      stop("indices must be a numeric vector.")
+    }
+    missing_indices = setdiff(indices,unique(output_to_use$Dimension))
+    if (length(missing_indices)==length(unique(indices)))
+    {
+      stop("None of the requested indices were found in output.")
+    }
+    if (length(missing_indices)>0)
+    {
+      warning(paste("The following indices were not found in output and are ignored: ",paste(missing_indices,collapse=", "),".",sep=""))
+    }
+    output_to_use = poorman::filter(output_to_use,(Dimension %in% indices))
+  }
 
   #browser()
 
@@ -216,6 +239,7 @@ plot_time_series = function(output,
 #'
 #' @param output Output from the SMC or EnK algorithm.
 #' @param parameters The parameters we wish to be on the y-axis of the line graph.
+#' @param indices (optional) A vector of the indices (values of the Dimension column) to plot, e.g. 1:50 or c(1,5,10). (default is to plot all indices)
 #' @param target (optional) The target to plot. (default is to use all targets)
 #' @param external_target (optional) The external target to plot. (default is to use all external targets, or to ignore if the column is not present)
 #' @param use_initial_points (optional) If target is not specified and this argument is TRUE, will add the initial unweighted proposed points to the output to be plotted. (default is TRUE)
@@ -233,6 +257,7 @@ plot_time_series = function(output,
 #' @export
 animate_reveal_time_series = function(output,
                                                   parameters,
+                                                  indices=NULL,
                                                   target=NULL,
                                                   external_target=NULL,
                                                   use_initial_points=TRUE,
@@ -247,8 +272,11 @@ animate_reveal_time_series = function(output,
                                                   save_filename=NULL,
                                                   save_path=NULL)
 {
+  check_required_arguments(match.call(),c("output","parameters"))
+
   p = plot_time_series(output = output,
                              parameters = parameters,
+                             indices = indices,
                              target = target,
                              external_target = external_target,
                              use_initial_points = use_initial_points,
@@ -260,7 +288,14 @@ animate_reveal_time_series = function(output,
                              ylimits = ylimits)
   to_animate = p + gganimate::transition_reveal(Dimension)
 
-  nframes = length(unique(output$Dimension))
+  if (is.null(indices))
+  {
+    nframes = length(unique(output$Dimension))
+  }
+  else
+  {
+    nframes = length(intersect(unique(indices),unique(output$Dimension)))
+  }
 
   if (animate_plot)
   {
@@ -305,6 +340,7 @@ animate_reveal_time_series = function(output,
 #'
 #' @param output Output from the SMC or EnK algorithm.
 #' @param parameters The parameters we wish to be on the y-axis of the line graph.
+#' @param indices (optional) A vector of the indices (values of the Dimension column) to plot, e.g. 1:50 or c(1,5,10). (default is to plot all indices)
 #' @param target (optional) The target to plot. (default is to use all targets)
 #' @param external_target (optional) The external target to plot. (default is to use all external targets, or to ignore if the column is not present)
 #' @param use_initial_points (optional) If target is not specified and this argument is TRUE, will add the initial unweighted proposed points to the output to be plotted. (default is TRUE)
@@ -321,6 +357,7 @@ animate_reveal_time_series = function(output,
 #' @export
 animate_time_series = function(output,
                                            parameters,
+                                           indices=NULL,
                                            target=NULL,
                                            external_target=NULL,
                                            use_initial_points=TRUE,
@@ -334,8 +371,11 @@ animate_time_series = function(output,
                                            save_filename=NULL,
                                            save_path=NULL)
 {
+  check_required_arguments(match.call(),c("output","parameters"))
+
   p = plot_time_series(output = output,
                              parameters = parameters,
+                             indices = indices,
                              target = target,
                              external_target = external_target,
                              use_initial_points = use_initial_points,

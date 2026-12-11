@@ -27,6 +27,9 @@ plot_density = function(output,
                      ylimits=NULL,
                      default_title=FALSE)
 {
+  check_required_arguments(match.call(),c("output","parameter"))
+  check_parameters_in_output(output,parameter,dimension)
+
 
   if (!("Value" %in% names(output)))
   {
@@ -151,6 +154,8 @@ animate_density = function(output,
                               save_filename=NULL,
                               save_path=NULL)
 {
+  check_required_arguments(match.call(),c("output","parameter"))
+
 
   p = plot_density(output = output,
                 parameter = parameter,

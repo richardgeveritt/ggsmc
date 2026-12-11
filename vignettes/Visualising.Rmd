@@ -89,6 +89,44 @@ plot_scatter(sir_cwna_model,
 
 Note that in this plot we have used two additional arguments, `alpha` and `max_size`, to adjust the look of the plot. In this example we have very few importance points, I found the default value of `alpha = 0.1` (the transparency of the points from 0 to 1) to be too low, and the default `max_size = 1` (governing the size of the points) to be too small.
 
+## Contour plots
+
+The `plot_contour` function shows the same joint distribution as a scatter plot, but as the contours of a smooth estimate of its density. It takes the same `x_parameter`, `x_dimension`, `y_parameter`, `y_dimension` and `target` arguments as `plot_scatter`. The density is estimated using a two-dimensional Gaussian kernel density estimate, which uses the particle weights if a `LogWeight` column is present in the data.
+
+```{r contour, fig.dim = c(6.666666, 5)}
+plot_contour(sir_cwna_model,
+             x_parameter = "x",
+             x_dimension = 1,
+             y_parameter = "x",
+             y_dimension = 2,
+             target = 20)
+```
+
+The appearance of the plot can be changed with several additional arguments:
+
+- `filled` (default FALSE) draws filled contours instead of contour lines.
+
+- `bins` (default 10) sets the number of contour levels.
+
+- `bandwidth` sets the bandwidth of the kernel, either as a single value or as one value for each axis. By default a rule-of-thumb bandwidth is used, based on the weighted standard deviation of the points and their effective sample size.
+
+- `show_points` (default FALSE) overlays the points on the contours, with sizes and transparency set by `max_size` and `alpha` as for `plot_scatter`.
+
+Below we use filled contours, overlaid with the points.
+
+```{r contour_filled, fig.dim = c(6.666666, 5)}
+plot_contour(sir_cwna_model,
+             x_parameter = "x",
+             x_dimension = 1,
+             y_parameter = "x",
+             y_dimension = 2,
+             target = 20,
+             filled = TRUE,
+             show_points = TRUE,
+             alpha = 0.5,
+             max_size = 3)
+```
+
 ## Genealogies
 
 To more clearly understand the output of an SMC or ensemble-based algorithm it can be useful to visualise the evolution of the particles over time. The function `plot_genealogy` may be used for this purpose, for one dimension of one parameter. We again use the `sir_cwna_model` data to illustrate this function, showing the evolution of the PF's estimate of the target position over time.
@@ -143,6 +181,18 @@ plot_time_series(lv_output,
 
 In this plot the weight (given by `LogWeight`) of each time series is represented by the width the line. We make the lines more visible by choosing `alpha = 0.5` compared to the default 0.1, and change the limits of the y-axis by using `ylimits=c(0,1000)`. There is only one target, so the `target` argument does not need to be specified. The `max_line_width` argument (not used here) can be used to scale the width of all lines in the plot.
 
+The `indices` argument restricts the plot to chosen indices (values of the `Dimension` column), which is useful for looking more closely at part of a long time series. Below we plot only the first eight time points.
+
+```{r time_series_indices, fig.dim = c(6.666666, 5)}
+plot_time_series(lv_output,
+                 parameters = c("X","Y"),
+                 indices = 1:8,
+                 alpha = 0.5,
+                 ylimits=c(0,600))
+```
+
+The `indices` argument may also be used with `animate_time_series` and `animate_reveal_time_series`. Any requested indices that are not found in the data are ignored, with a warning.
+
 ## Modifying figures
 
 All figures are created using `ggplot2`, so can be modified using other functions from this package. We now demonstrate this by adding the true target position onto a plot of the `sir_cwna_model` data, and changing its style. We also demonstrate the ability to automatically generate a title for the figure.
@@ -165,7 +215,7 @@ ggplot2::theme(legend.position="none")
 
 ## Animating plots
 
-The histogram, density, scatter and time series plots can all be animated, to show how the output changes over a sequence of target distributions. Below we show the code for generating (looping) 10 second animations (set by the `duration` argument) showing how the `sir_cwna_model` data changes over the sequence of 20 targets.
+The histogram, density, scatter, contour and time series plots can all be animated, to show how the output changes over a sequence of target distributions. Below we show the code for generating (looping) 10 second animations (set by the `duration` argument) showing how the `sir_cwna_model` data changes over the sequence of 20 targets.
 
 ```{r animated_histogram, fig.dim = c(6.666666, 5), results='hide'}
 animate_histogram(sir_cwna_model,
@@ -191,6 +241,19 @@ animate_scatter(sir_cwna_model,
                 y_dimension = 2,
                 alpha = 0.5,
                 max_size = 3,
+                duration = 10)
+```
+
+When animating a contour plot, the density is estimated separately for each target, and scaled by its maximum so that every frame shows the full set of contour levels. This means that the contours show the shape of the density for each target, but cannot be used to compare the height of the density between targets. Here we omit the initial proposed points by using `use_initial_points = FALSE`, and use `default_title = TRUE` to show the current target in the title.
+
+```{r animated_contour, fig.dim = c(6.666666, 5), results='hide'}
+animate_contour(sir_cwna_model,
+                x_parameter = "x",
+                x_dimension = 1,
+                y_parameter = "x",
+                y_dimension = 2,
+                use_initial_points = FALSE,
+                default_title = TRUE,
                 duration = 10)
 ```
 

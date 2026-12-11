@@ -37,6 +37,9 @@ plot_scatter = function(output,
                         ylimits=NULL,
                         default_title=FALSE)
 {
+  check_required_arguments(match.call(),c("output","x_parameter","y_parameter"))
+  check_parameters_in_output(output,c(x_parameter,y_parameter),c(x_dimension,y_dimension))
+
 
   if (!is.null(target) && !(target %in% output$Target))
   {
@@ -205,9 +208,9 @@ plot_scatter = function(output,
 #' @export
 animate_scatter = function(output,
                                  x_parameter,
-                                 x_dimension,
+                                 x_dimension=1,
                                  y_parameter,
-                                 y_dimension,
+                                 y_dimension=1,
                                  target=NULL,
                                  external_target=NULL,
                                  use_initial_points=TRUE,
@@ -226,6 +229,8 @@ animate_scatter = function(output,
                                  save_filename=NULL,
                                  save_path=NULL)
 {
+  check_required_arguments(match.call(),c("output","x_parameter","y_parameter"))
+
   if ("Value" %in% names(output))
   {
     new_variable_names = mapply(FUN = function(a,b) { paste(a,"_",b,sep="") },output$ParameterName,output$Dimension)

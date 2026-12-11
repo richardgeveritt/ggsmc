@@ -13,6 +13,8 @@ matrix2tidy = function(output,
                        target=1,
                        log_weights=NULL)
 {
+  check_required_arguments(match.call(),c("output","parameter"))
+
   n = nrow(output)
   d = ncol(output)
 

@@ -29,6 +29,9 @@ plot_histogram = function(output,
                           ylimits=NULL,
                           default_title=FALSE)
 {
+  check_required_arguments(match.call(),c("output","parameter"))
+  check_parameters_in_output(output,parameter,dimension)
+
 
   if (!("Value" %in% names(output)))
   {
@@ -155,6 +158,8 @@ animate_histogram = function(output,
                               save_filename=NULL,
                               save_path=NULL)
 {
+  check_required_arguments(match.call(),c("output","parameter"))
+
 
   p = plot_histogram(output = output,
                 parameter = parameter,
