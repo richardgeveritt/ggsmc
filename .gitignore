@@ -62,3 +62,7 @@ inst/doc
 ^CRAN-SUBMISSION$
 ^cran-comments\.md$
 ^revdep$
+
+# Claude Code
+.claude/
+CLAUDE.md
