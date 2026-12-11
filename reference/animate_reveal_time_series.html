@@ -46,6 +46,7 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">animate_reveal_time_series</span><span class="op">(</span></span>
 <span>  <span class="va">output</span>,</span>
 <span>  <span class="va">parameters</span>,</span>
+<span>  indices <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  target <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  external_target <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  use_initial_points <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -72,6 +73,10 @@
 
 <dt id="arg-parameters">parameters<a class="anchor" aria-label="anchor" href="#arg-parameters"></a></dt>
 <dd><p>The parameters we wish to be on the y-axis of the line graph.</p></dd>
+
+
+<dt id="arg-indices">indices<a class="anchor" aria-label="anchor" href="#arg-indices"></a></dt>
+<dd><p>(optional) A vector of the indices (values of the Dimension column) to plot, e.g. 1:50 or c(1,5,10). (default is to plot all indices)</p></dd>
 
 
 <dt id="arg-target">target<a class="anchor" aria-label="anchor" href="#arg-target"></a></dt>

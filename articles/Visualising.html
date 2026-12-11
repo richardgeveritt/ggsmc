@@ -213,6 +213,55 @@ points from 0 to 1) to be too low, and the default
 small.</p>
 </div>
 <div class="section level2">
+<h2 id="contour-plots">Contour plots<a class="anchor" aria-label="anchor" href="#contour-plots"></a>
+</h2>
+<p>The <code>plot_contour</code> function shows the same joint
+distribution as a scatter plot, but as the contours of a smooth estimate
+of its density. It takes the same <code>x_parameter</code>,
+<code>x_dimension</code>, <code>y_parameter</code>,
+<code>y_dimension</code> and <code>target</code> arguments as
+<code>plot_scatter</code>. The density is estimated using a
+two-dimensional Gaussian kernel density estimate, which uses the
+particle weights if a <code>LogWeight</code> column is present in the
+data.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_contour.html">plot_contour</a></span><span class="op">(</span><span class="va">sir_cwna_model</span>,</span>
+<span>             x_parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
+<span>             x_dimension <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>             y_parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
+<span>             y_dimension <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>             target <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></code></pre></div>
+<p><img src="Visualising_files/figure-html/contour-1.png" class="r-plt" alt="" width="639.999936"></p>
+<p>The appearance of the plot can be changed with several additional
+arguments:</p>
+<ul>
+<li><p><code>filled</code> (default FALSE) draws filled contours instead
+of contour lines.</p></li>
+<li><p><code>bins</code> (default 10) sets the number of contour
+levels.</p></li>
+<li><p><code>bandwidth</code> sets the bandwidth of the kernel, either
+as a single value or as one value for each axis. By default a
+rule-of-thumb bandwidth is used, based on the weighted standard
+deviation of the points and their effective sample size.</p></li>
+<li><p><code>show_points</code> (default FALSE) overlays the points on
+the contours, with sizes and transparency set by <code>max_size</code>
+and <code>alpha</code> as for <code>plot_scatter</code>.</p></li>
+</ul>
+<p>Below we use filled contours, overlaid with the points.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_contour.html">plot_contour</a></span><span class="op">(</span><span class="va">sir_cwna_model</span>,</span>
+<span>             x_parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
+<span>             x_dimension <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>             y_parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
+<span>             y_dimension <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>             target <span class="op">=</span> <span class="fl">20</span>,</span>
+<span>             filled <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>             show_points <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>             alpha <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>             max_size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<p><img src="Visualising_files/figure-html/contour_filled-1.png" class="r-plt" alt="" width="639.999936"></p>
+</div>
+<div class="section level2">
 <h2 id="genealogies">Genealogies<a class="anchor" aria-label="anchor" href="#genealogies"></a>
 </h2>
 <p>To more clearly understand the output of an SMC or ensemble-based
@@ -221,7 +270,7 @@ over time. The function <code>plot_genealogy</code> may be used for this
 purpose, for one dimension of one parameter. We again use the
 <code>sir_cwna_model</code> data to illustrate this function, showing
 the evolution of the PF’s estimate of the target position over time.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_genealogy.html">plot_genealogy</a></span><span class="op">(</span><span class="va">sir_cwna_model</span>,</span>
 <span>               parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
 <span>               dimension <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -258,7 +307,7 @@ sampler</a> applied to a sequence of targets on parameter
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
 that begins with a Gaussian distribution, and ends with a two-component
 mixture of Gaussians.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">mixture_25_particles</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_genealogy.html">plot_genealogy</a></span><span class="op">(</span><span class="va">mixture_25_particles</span>,</span>
 <span>               parameter <span class="op">=</span> <span class="st">"θ"</span>,</span>
@@ -285,7 +334,7 @@ this we plot simulations from a stochastic <a href="https://en.wikipedia.org/wik
 model</a> produced during a run of an <a href="https://en.wikipedia.org/wiki/Approximate_Bayesian_computation" class="external-link">approximate
 Bayesian computation (ABC)</a> algorithm. These are contained in the
 data <code>lv_output</code>.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">lv_output</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_time_series.html">plot_time_series</a></span><span class="op">(</span><span class="va">lv_output</span>,</span>
 <span>                 parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"X"</span>,<span class="st">"Y"</span><span class="op">)</span>,</span>
@@ -300,6 +349,21 @@ visible by choosing <code>alpha = 0.5</code> compared to the default
 <code>target</code> argument does not need to be specified. The
 <code>max_line_width</code> argument (not used here) can be used to
 scale the width of all lines in the plot.</p>
+<p>The <code>indices</code> argument restricts the plot to chosen
+indices (values of the <code>Dimension</code> column), which is useful
+for looking more closely at part of a long time series. Below we plot
+only the first eight time points.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_time_series.html">plot_time_series</a></span><span class="op">(</span><span class="va">lv_output</span>,</span>
+<span>                 parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"X"</span>,<span class="st">"Y"</span><span class="op">)</span>,</span>
+<span>                 indices <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">8</span>,</span>
+<span>                 alpha <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>                 ylimits<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">600</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="Visualising_files/figure-html/time_series_indices-1.png" class="r-plt" alt="" width="639.999936"></p>
+<p>The <code>indices</code> argument may also be used with
+<code>animate_time_series</code> and
+<code>animate_reveal_time_series</code>. Any requested indices that are
+not found in the data are ignored, with a warning.</p>
 </div>
 <div class="section level2">
 <h2 id="modifying-figures">Modifying figures<a class="anchor" aria-label="anchor" href="#modifying-figures"></a>
@@ -310,7 +374,7 @@ this by adding the true target position onto a plot of the
 <code>sir_cwna_model</code> data, and changing its style. We also
 demonstrate the ability to automatically generate a title for the
 figure.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">cwna_data</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/plot_genealogy.html">plot_genealogy</a></span><span class="op">(</span><span class="va">sir_cwna_model</span>,</span>
 <span>               parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
@@ -329,24 +393,24 @@ figure.</p>
 <div class="section level2">
 <h2 id="animating-plots">Animating plots<a class="anchor" aria-label="anchor" href="#animating-plots"></a>
 </h2>
-<p>The histogram, density, scatter and time series plots can all be
-animated, to show how the output changes over a sequence of target
-distributions. Below we show the code for generating (looping) 10 second
-animations (set by the <code>duration</code> argument) showing how the
-<code>sir_cwna_model</code> data changes over the sequence of 20
+<p>The histogram, density, scatter, contour and time series plots can
+all be animated, to show how the output changes over a sequence of
+target distributions. Below we show the code for generating (looping) 10
+second animations (set by the <code>duration</code> argument) showing
+how the <code>sir_cwna_model</code> data changes over the sequence of 20
 targets.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/animate_histogram.html">animate_histogram</a></span><span class="op">(</span><span class="va">sir_cwna_model</span>,</span>
 <span>                  parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
 <span>                  dimension <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>                  bins <span class="op">=</span> <span class="fl">20</span>,</span>
 <span>                  duration <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/animate_density.html">animate_density</a></span><span class="op">(</span><span class="va">sir_cwna_model</span>,</span>
 <span>                parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
 <span>                dimension <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>                duration <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/animate_scatter.html">animate_scatter</a></span><span class="op">(</span><span class="va">sir_cwna_model</span>,</span>
 <span>                x_parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
 <span>                x_dimension <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -355,13 +419,30 @@ targets.</p>
 <span>                alpha <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>                max_size <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>                duration <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
+<p>When animating a contour plot, the density is estimated separately
+for each target, and scaled by its maximum so that every frame shows the
+full set of contour levels. This means that the contours show the shape
+of the density for each target, but cannot be used to compare the height
+of the density between targets. Here we omit the initial proposed points
+by using <code>use_initial_points = FALSE</code>, and use
+<code>default_title = TRUE</code> to show the current target in the
+title.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/animate_contour.html">animate_contour</a></span><span class="op">(</span><span class="va">sir_cwna_model</span>,</span>
+<span>                x_parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
+<span>                x_dimension <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>                y_parameter <span class="op">=</span> <span class="st">"x"</span>,</span>
+<span>                y_dimension <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>                use_initial_points <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>                default_title <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                duration <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
 <p>For time series, there are two possible animations. One,
 <code>animate_time_series</code>, shows how the time series particles
 evolve over a sequence of (non-time ordered) targets. The other,
 <code>animate_reveal_time_series</code>, illustrated below on
 <code>lv_output</code>, animates the time series to show how the
 population of particles evolves over time.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">`lv_output`</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/animate_reveal_time_series.html">animate_reveal_time_series</a></span><span class="op">(</span><span class="va">lv_output</span>,</span>
 <span>                           parameters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"X"</span>,<span class="st">"Y"</span><span class="op">)</span>,</span>

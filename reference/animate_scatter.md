@@ -8,9 +8,9 @@ A histogram of a single variable from a single target.
 animate_scatter(
   output,
   x_parameter,
-  x_dimension,
+  x_dimension = 1,
   y_parameter,
-  y_dimension,
+  y_dimension = 1,
   target = NULL,
   external_target = NULL,
   use_initial_points = TRUE,

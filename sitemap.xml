@@ -7,6 +7,7 @@
 <url><loc>https://richardgeveritt.github.io/ggsmc/authors.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/index.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/news/index.html</loc></url>
+<url><loc>https://richardgeveritt.github.io/ggsmc/reference/animate_contour.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/reference/animate_density.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/reference/animate_histogram.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/reference/animate_reveal_time_series.html</loc></url>
@@ -17,6 +18,7 @@
 <url><loc>https://richardgeveritt.github.io/ggsmc/reference/lv_output.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/reference/matrix2tidy.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/reference/mixture_25_particles.html</loc></url>
+<url><loc>https://richardgeveritt.github.io/ggsmc/reference/plot_contour.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/reference/plot_density.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/reference/plot_genealogy.html</loc></url>
 <url><loc>https://richardgeveritt.github.io/ggsmc/reference/plot_histogram.html</loc></url>

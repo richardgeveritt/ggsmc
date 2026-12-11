@@ -9,6 +9,7 @@ output.
 plot_time_series(
   output,
   parameters,
+  indices = NULL,
   target = NULL,
   external_target = NULL,
   use_initial_points = TRUE,
@@ -30,6 +31,11 @@ plot_time_series(
 - parameters:
 
   The parameters we wish to be on the y-axis of the line graph.
+
+- indices:
+
+  (optional) A vector of the indices (values of the Dimension column) to
+  plot, e.g. 1:50 or c(1,5,10). (default is to plot all indices)
 
 - target:
 

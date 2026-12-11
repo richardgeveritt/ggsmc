@@ -159,6 +159,63 @@ very few importance points, I found the default value of `alpha = 0.1`
 default `max_size = 1` (governing the size of the points) to be too
 small.
 
+## Contour plots
+
+The `plot_contour` function shows the same joint distribution as a
+scatter plot, but as the contours of a smooth estimate of its density.
+It takes the same `x_parameter`, `x_dimension`, `y_parameter`,
+`y_dimension` and `target` arguments as `plot_scatter`. The density is
+estimated using a two-dimensional Gaussian kernel density estimate,
+which uses the particle weights if a `LogWeight` column is present in
+the data.
+
+``` r
+
+plot_contour(sir_cwna_model,
+             x_parameter = "x",
+             x_dimension = 1,
+             y_parameter = "x",
+             y_dimension = 2,
+             target = 20)
+```
+
+![](Visualising_files/figure-html/contour-1.png)
+
+The appearance of the plot can be changed with several additional
+arguments:
+
+- `filled` (default FALSE) draws filled contours instead of contour
+  lines.
+
+- `bins` (default 10) sets the number of contour levels.
+
+- `bandwidth` sets the bandwidth of the kernel, either as a single value
+  or as one value for each axis. By default a rule-of-thumb bandwidth is
+  used, based on the weighted standard deviation of the points and their
+  effective sample size.
+
+- `show_points` (default FALSE) overlays the points on the contours,
+  with sizes and transparency set by `max_size` and `alpha` as for
+  `plot_scatter`.
+
+Below we use filled contours, overlaid with the points.
+
+``` r
+
+plot_contour(sir_cwna_model,
+             x_parameter = "x",
+             x_dimension = 1,
+             y_parameter = "x",
+             y_dimension = 2,
+             target = 20,
+             filled = TRUE,
+             show_points = TRUE,
+             alpha = 0.5,
+             max_size = 3)
+```
+
+![](Visualising_files/figure-html/contour_filled-1.png)
+
 ## Genealogies
 
 To more clearly understand the output of an SMC or ensemble-based
@@ -262,6 +319,26 @@ target, so the `target` argument does not need to be specified. The
 `max_line_width` argument (not used here) can be used to scale the width
 of all lines in the plot.
 
+The `indices` argument restricts the plot to chosen indices (values of
+the `Dimension` column), which is useful for looking more closely at
+part of a long time series. Below we plot only the first eight time
+points.
+
+``` r
+
+plot_time_series(lv_output,
+                 parameters = c("X","Y"),
+                 indices = 1:8,
+                 alpha = 0.5,
+                 ylimits=c(0,600))
+```
+
+![](Visualising_files/figure-html/time_series_indices-1.png)
+
+The `indices` argument may also be used with `animate_time_series` and
+`animate_reveal_time_series`. Any requested indices that are not found
+in the data are ignored, with a warning.
+
 ## Modifying figures
 
 All figures are created using `ggplot2`, so can be modified using other
@@ -291,8 +368,8 @@ ggplot2::theme(legend.position="none")
 
 ## Animating plots
 
-The histogram, density, scatter and time series plots can all be
-animated, to show how the output changes over a sequence of target
+The histogram, density, scatter, contour and time series plots can all
+be animated, to show how the output changes over a sequence of target
 distributions. Below we show the code for generating (looping) 10 second
 animations (set by the `duration` argument) showing how the
 `sir_cwna_model` data changes over the sequence of 20 targets.
@@ -323,6 +400,26 @@ animate_scatter(sir_cwna_model,
                 y_dimension = 2,
                 alpha = 0.5,
                 max_size = 3,
+                duration = 10)
+```
+
+When animating a contour plot, the density is estimated separately for
+each target, and scaled by its maximum so that every frame shows the
+full set of contour levels. This means that the contours show the shape
+of the density for each target, but cannot be used to compare the height
+of the density between targets. Here we omit the initial proposed points
+by using `use_initial_points = FALSE`, and use `default_title = TRUE` to
+show the current target in the title.
+
+``` r
+
+animate_contour(sir_cwna_model,
+                x_parameter = "x",
+                x_dimension = 1,
+                y_parameter = "x",
+                y_dimension = 2,
+                use_initial_points = FALSE,
+                default_title = TRUE,
                 duration = 10)
 ```
 

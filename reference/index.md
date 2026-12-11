@@ -2,6 +2,10 @@
 
 ## All functions
 
+- [`animate_contour()`](https://richardgeveritt.github.io/ggsmc/reference/animate_contour.md)
+  : An animated contour plot of the joint density of two variables
+  across targets.
+
 - [`animate_density()`](https://richardgeveritt.github.io/ggsmc/reference/animate_density.md)
   : An animated density of a single variable across targets.
 
@@ -37,6 +41,9 @@
   were used, with an adaptive method to determine the sequence of
   targets, and a Metropolis-Hastings move to move the particles at each
   step.
+
+- [`plot_contour()`](https://richardgeveritt.github.io/ggsmc/reference/plot_contour.md)
+  : A contour plot of the joint density of two variables.
 
 - [`plot_density()`](https://richardgeveritt.github.io/ggsmc/reference/plot_density.md)
   : A density of a single variable.
