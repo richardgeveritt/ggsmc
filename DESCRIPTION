@@ -1,7 +1,7 @@
 Package: ggsmc
 Type: Package
 Title: Visualising Output from Sequential Monte Carlo and Ensemble-Based Methods
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: 
     person(given = c("Richard","G"),
            family = "Everitt",
@@ -9,14 +9,15 @@ Authors@R:
            email = "richard.g.everitt@gmail.com",
            comment = c(ORCID = "0000-0002-0822-5648"))
 Maintainer: Richard G Everitt <richard.g.everitt@gmail.com>
-Description: Functions for plotting, and animating, the output of importance samplers, sequential Monte Carlo samplers (SMC) and ensemble-based methods. The package can be used to plot and animate histograms, densities, scatter plots and time series, and to plot the genealogy of an SMC or ensemble-based algorithm. These functions all rely on algorithm output to be supplied in tidy format. A function is provided to transform algorithm output from matrix format (one Monte Carlo point per row) to the tidy format required by the plotting and animating functions.
+Description: Functions for plotting, and animating, the output of importance samplers, sequential Monte Carlo samplers (SMC) and ensemble-based methods. The package can be used to plot and animate histograms, densities, scatter plots and time series, to plot the genealogy of an SMC or ensemble-based algorithm, to plot the effective sample size at each target, to plot the weighted mean and quantiles of each variable over the targets (such as the time steps of a filter), and to summarise the output by weighted means, standard deviations and quantiles. These functions all rely on algorithm output to be supplied in tidy format. A function is provided to transform algorithm output from matrix format (one Monte Carlo point per row) to the tidy format required by the plotting and animating functions.
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/richardgeveritt/ggsmc, https://richardgeveritt.github.io/ggsmc/
 BugReports: https://github.com/richardgeveritt/ggsmc/issues
 Imports: poorman, ggplot2, gganimate, stats
-Suggests: knitr, rmarkdown, testthat
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0), gifski
+Config/testthat/edition: 3
 VignetteBuilder: knitr
 Depends: 
     R (>= 3.50)

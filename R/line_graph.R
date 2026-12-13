@@ -1,4 +1,4 @@
-AncestorValue = Target = ExternalTarget = ParameterName = Parameter = Dimension = Value = Target = LogWeight = Iteration = ExternalIndex = Particle = Chain = NULL
+AncestorValue = Target = ExternalTarget = ParameterName = Parameter = Dimension = Value = Target = LogWeight = Iteration = ExternalIndex = Particle = Chain = Group = Lower = Upper = Mean = NULL
 
 #' Plot line graph showing parameter value vs dimension from algorithm output.
 #'
@@ -14,6 +14,7 @@ AncestorValue = Target = ExternalTarget = ParameterName = Parameter = Dimension 
 #' @param alpha (optional) The transparency of the lines in the plot. (default=0.1)
 #' @param xlimits (optional) Input of the form c(start,end), which specifies the ends of the x-axis.
 #' @param ylimits (optional) Input of the form c(start,end), which specifies the ends of the y-axis.
+#' @param intervals (optional) A vector c(lower,upper) of two probabilities, e.g. c(0.05,0.95). If given, instead of one line per point the plot shows, for each parameter, the weighted mean at each index and a band between the weighted quantiles lower and upper (see summarise_output for how these are computed). If target is not given, the last target is used (with MCMC output, every point of every chain is pooled). (default is NULL: one line per point, as without this argument)
 #' @return A line graph in a ggplot figure.
 #' @export
 plot_time_series = function(output,
@@ -27,9 +28,15 @@ plot_time_series = function(output,
                                   max_line_width=1,
                                   alpha=0.1,
                                   xlimits=NULL,
-                                  ylimits=NULL)
+                                  ylimits=NULL,
+                                  intervals=NULL)
 {
   check_required_arguments(match.call(),c("output","parameters"))
+
+  if (!is.null(intervals) && ( !is.numeric(intervals) || (length(intervals)!=2) || any(intervals<0) || any(intervals>1) || (intervals[1]>=intervals[2]) ))
+  {
+    stop("intervals must be a vector c(lower,upper) of two probabilities, with lower < upper.")
+  }
   check_parameters_in_output(output,parameters)
 
   if (!is.null(target) && !(target %in% output$Target))
@@ -72,7 +79,10 @@ plot_time_series = function(output,
     output_to_use = poorman::filter(output_to_use,(Dimension %in% indices))
   }
 
-  #browser()
+  if (!is.null(intervals))
+  {
+    return(plot_time_series_intervals(output_to_use,parameters,target,intervals,use_weights,mcmc,xlimits,ylimits))
+  }
 
   if ( ("LogWeight" %in% names(output)) && (use_weights==TRUE) )
   {
@@ -231,6 +241,62 @@ plot_time_series = function(output,
     ggplot2::scale_color_discrete(name = "Parameter", labels = sort(parameters)) +
     ggplot2::guides(linewidth = "none") +
     ggplot2::guides(colour = ggplot2::guide_legend(override.aes = list(alpha = 1,linewidth=1)))
+
+  return(plot)
+}
+
+# The weighted mean and a band between two weighted quantiles at each index,
+# for plot_time_series with intervals given. output_to_use is the output
+# already restricted to the parameters, indices, target and external target
+# asked for.
+plot_time_series_intervals = function(output_to_use,
+                                      parameters,
+                                      target,
+                                      intervals,
+                                      use_weights,
+                                      mcmc,
+                                      xlimits,
+                                      ylimits)
+{
+  output_to_use = as.data.frame(output_to_use)
+
+  # one target: the one asked for, or the last (with MCMC output, the chains
+  # are pooled instead)
+  if (is.null(target) && ("Target" %in% names(output_to_use)) && !mcmc)
+  {
+    output_to_use = output_to_use[output_to_use$Target==max(output_to_use$Target),,drop=FALSE]
+  }
+
+  summary = weighted_summary(output_to_use,c("ExternalTarget","ParameterName","Dimension"),intervals,use_weights)
+  summary$Lower = summary[[paste("Q",100*intervals[1],sep="")]]
+  summary$Upper = summary[[paste("Q",100*intervals[2],sep="")]]
+
+  if ("ExternalTarget" %in% names(summary))
+  {
+    summary$Group = interaction(summary$ParameterName,summary$ExternalTarget)
+  }
+  else
+  {
+    summary$Group = summary$ParameterName
+  }
+
+  plot = ggplot2::ggplot(summary, ggplot2::aes(x=Dimension,group=Group)) +
+    ggplot2::geom_ribbon(ggplot2::aes(ymin=Lower,ymax=Upper,fill=ParameterName),alpha=0.3) +
+    ggplot2::geom_line(ggplot2::aes(y=Mean,colour=ParameterName)) +
+    ggplot2::scale_color_discrete(name = "Parameter") +
+    ggplot2::scale_fill_discrete(name = "Parameter") +
+    ggplot2::xlab("Index") +
+    ggplot2::ylab("Value")
+
+  if ( (!is.null(xlimits)) && (is.numeric(xlimits)) && (is.vector(xlimits)) )
+  {
+    plot = plot + ggplot2::coord_cartesian(xlim=c(xlimits[1],xlimits[2]))
+  }
+
+  if ( (!is.null(ylimits)) && (is.numeric(ylimits)) && (is.vector(ylimits)) )
+  {
+    plot = plot + ggplot2::coord_cartesian(ylim=c(ylimits[1],ylimits[2]))
+  }
 
   return(plot)
 }

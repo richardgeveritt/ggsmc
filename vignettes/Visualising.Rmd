@@ -14,6 +14,10 @@ knitr::opts_chunk$set(
   warning = FALSE,
   message = FALSE
 )
+# The animations are run only when the package website is built by pkgdown
+# (which sets IN_PKGDOWN): animated GIFs would make the vignette too large
+# for CRAN, so elsewhere only their code is shown.
+in_pkgdown = identical(Sys.getenv("IN_PKGDOWN"), "true")
 ```
 
 The `ggsmc` package uses `ggplot2` to display the results of importance sampling (IS), sequential Monte Carlo (SMC) or ensemble-based algorithms. Each algorithm outputs a collection of points, usually evolved through a sequence of target distributions, which for IS and SMC are weighted.
@@ -215,9 +219,9 @@ ggplot2::theme(legend.position="none")
 
 ## Animating plots
 
-The histogram, density, scatter, contour and time series plots can all be animated, to show how the output changes over a sequence of target distributions. Below we show the code for generating (looping) 10 second animations (set by the `duration` argument) showing how the `sir_cwna_model` data changes over the sequence of 20 targets.
+The histogram, density, scatter, contour and time series plots can all be animated, to show how the output changes over a sequence of target distributions. Below we show the code for generating (looping) 10 second animations (set by the `duration` argument) showing how the `sir_cwna_model` data changes over the sequence of 20 targets. The animations themselves are shown in the [online version of this vignette](https://richardgeveritt.github.io/ggsmc/articles/Visualising.html). Making them needs one of the packages `gifski`, `av` or `magick` (`gifski` is recommended); without one, `gganimate` cannot render the animation.
 
-```{r animated_histogram, fig.dim = c(6.666666, 5), results='hide'}
+```{r animated_histogram, fig.dim = c(6.666666, 5), eval = in_pkgdown}
 animate_histogram(sir_cwna_model,
                   parameter = "x",
                   dimension = 1,
@@ -226,14 +230,14 @@ animate_histogram(sir_cwna_model,
 ```
 
 
-```{r animated_density, fig.dim = c(6.666666, 5), results='hide'}
+```{r animated_density, fig.dim = c(6.666666, 5), eval = in_pkgdown}
 animate_density(sir_cwna_model,
                 parameter = "x",
                 dimension = 1,
                 duration = 10)
 ```
 
-```{r animated_scatter, fig.dim = c(6.666666, 5), results='hide'}
+```{r animated_scatter, fig.dim = c(6.666666, 5), eval = in_pkgdown}
 animate_scatter(sir_cwna_model,
                 x_parameter = "x",
                 x_dimension = 1,
@@ -246,7 +250,7 @@ animate_scatter(sir_cwna_model,
 
 When animating a contour plot, the density is estimated separately for each target, and scaled by its maximum so that every frame shows the full set of contour levels. This means that the contours show the shape of the density for each target, but cannot be used to compare the height of the density between targets. Here we omit the initial proposed points by using `use_initial_points = FALSE`, and use `default_title = TRUE` to show the current target in the title.
 
-```{r animated_contour, fig.dim = c(6.666666, 5), results='hide'}
+```{r animated_contour, fig.dim = c(6.666666, 5), eval = in_pkgdown}
 animate_contour(sir_cwna_model,
                 x_parameter = "x",
                 x_dimension = 1,
@@ -259,7 +263,7 @@ animate_contour(sir_cwna_model,
 
 For time series, there are two possible animations. One, `animate_time_series`, shows how the time series particles evolve over a sequence of (non-time ordered) targets. The other, `animate_reveal_time_series`, illustrated below on `lv_output`, animates the time series to show how the population of particles evolves over time.
 
-```{r animated_time_series, fig.dim = c(6.666666, 5), results='hide'}
+```{r animated_time_series, fig.dim = c(6.666666, 5), eval = in_pkgdown}
 data(`lv_output`)
 animate_reveal_time_series(lv_output,
                            parameters = c("X","Y"),
