@@ -70,6 +70,14 @@ vignette](https://richardgeveritt.github.io/ggsmc/articles/Visualising.html).
 - [`plot_density()`](https://richardgeveritt.github.io/ggsmc/reference/plot_density.md)
   : A density of a single variable.
 
+- [`plot_ess()`](https://richardgeveritt.github.io/ggsmc/reference/plot_ess.md)
+  : Plot the effective sample size of the weights at each target from
+  algorithm output.
+
+- [`plot_filter()`](https://richardgeveritt.github.io/ggsmc/reference/plot_filter.md)
+  : Plot the weighted mean and quantiles of each variable against the
+  target, as for the output of a filter.
+
 - [`plot_genealogy()`](https://richardgeveritt.github.io/ggsmc/reference/plot_genealogy.md)
   : Plot an SMC or EnK genealogy from algorithm output.
 
@@ -88,6 +96,9 @@ vignette](https://richardgeveritt.github.io/ggsmc/articles/Visualising.html).
 
   The output of a bootstrap particle filter on the `cwna_data`. The
   output consists of 100 particles over 20 time steps.
+
+- [`summarise_output()`](https://richardgeveritt.github.io/ggsmc/reference/summarise_output.md)
+  : Weighted summaries of each parameter from algorithm output.
 
 # Articles
 

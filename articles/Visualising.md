@@ -372,7 +372,12 @@ The histogram, density, scatter, contour and time series plots can all
 be animated, to show how the output changes over a sequence of target
 distributions. Below we show the code for generating (looping) 10 second
 animations (set by the `duration` argument) showing how the
-`sir_cwna_model` data changes over the sequence of 20 targets.
+`sir_cwna_model` data changes over the sequence of 20 targets. The
+animations themselves are shown in the [online version of this
+vignette](https://richardgeveritt.github.io/ggsmc/articles/Visualising.html).
+Making them needs one of the packages `gifski`, `av` or `magick`
+(`gifski` is recommended); without one, `gganimate` cannot render the
+animation.
 
 ``` r
 
@@ -383,6 +388,8 @@ animate_histogram(sir_cwna_model,
                   duration = 10)
 ```
 
+![](Visualising_files/figure-html/animated_histogram-1.gif)
+
 ``` r
 
 animate_density(sir_cwna_model,
@@ -390,6 +397,8 @@ animate_density(sir_cwna_model,
                 dimension = 1,
                 duration = 10)
 ```
+
+![](Visualising_files/figure-html/animated_density-1.gif)
 
 ``` r
 
@@ -402,6 +411,8 @@ animate_scatter(sir_cwna_model,
                 max_size = 3,
                 duration = 10)
 ```
+
+![](Visualising_files/figure-html/animated_scatter-1.gif)
 
 When animating a contour plot, the density is estimated separately for
 each target, and scaled by its maximum so that every frame shows the
@@ -423,6 +434,8 @@ animate_contour(sir_cwna_model,
                 duration = 10)
 ```
 
+![](Visualising_files/figure-html/animated_contour-1.gif)
+
 For time series, there are two possible animations. One,
 `animate_time_series`, shows how the time series particles evolve over a
 sequence of (non-time ordered) targets. The other,
@@ -439,3 +452,5 @@ animate_reveal_time_series(lv_output,
                            ylimits=c(0,600),
                            duration = 10)
 ```
+
+![](Visualising_files/figure-html/animated_time_series-1.gif)

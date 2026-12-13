@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggsmc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,7 +55,8 @@
 <span>  max_line_width <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  alpha <span class="op">=</span> <span class="fl">0.1</span>,</span>
 <span>  xlimits <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  ylimits <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  ylimits <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  intervals <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -109,6 +110,10 @@
 
 <dt id="arg-ylimits">ylimits<a class="anchor" aria-label="anchor" href="#arg-ylimits"></a></dt>
 <dd><p>(optional) Input of the form c(start,end), which specifies the ends of the y-axis.</p></dd>
+
+
+<dt id="arg-intervals">intervals<a class="anchor" aria-label="anchor" href="#arg-intervals"></a></dt>
+<dd><p>(optional) A vector c(lower,upper) of two probabilities, e.g. c(0.05,0.95). If given, instead of one line per point the plot shows, for each parameter, the weighted mean at each index and a band between the weighted quantiles lower and upper (see summarise_output for how these are computed). If target is not given, the last target is used (with MCMC output, every point of every chain is pooled). (default is NULL: one line per point, as without this argument)</p></dd>
 
 </dl></div>
     <div class="section level2">

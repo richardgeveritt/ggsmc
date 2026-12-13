@@ -1,7 +1,39 @@
 # Changelog
 
-## ggsmc (development version)
+## ggsmc 0.3.0
 
+- New function
+  [`summarise_output()`](https://richardgeveritt.github.io/ggsmc/reference/summarise_output.md):
+  for each target, parameter and dimension, the weighted mean, standard
+  deviation and quantiles of the points, and the effective sample size
+  of their weights, as a data frame. With MCMC output (`mcmc = TRUE`)
+  the chains are pooled.
+- New function
+  [`plot_ess()`](https://richardgeveritt.github.io/ggsmc/reference/plot_ess.md)
+  plots the effective sample size of the weights against the target
+  (optionally relative to the number of points), with one line per
+  external target when there are several.
+- [`plot_time_series()`](https://richardgeveritt.github.io/ggsmc/reference/plot_time_series.md)
+  gains an `intervals` argument, e.g. `intervals = c(0.05, 0.95)`:
+  instead of one line per point, it plots the weighted mean at each
+  index with a band between the weighted quantiles, for one target (the
+  last, if `target` is not given). This stays readable with many
+  particles. Without `intervals` (the default) the plot is unchanged:
+  one line per point.
+- New function
+  [`plot_filter()`](https://richardgeveritt.github.io/ggsmc/reference/plot_filter.md)
+  plots, for each parameter and dimension in its own panel, the weighted
+  mean at each target with a band between two weighted quantiles: for
+  the output of a particle filter or an ensemble Kalman filter, whose
+  targets are the time steps, the filtering distribution over time.
+- All four treat output with no `LogWeight` column, such as the output
+  of an ensemble Kalman method, as equally weighted.
+- Added tests (testthat).
+- The animations in the vignette are shown again on the package website:
+  `gifski` is now in Suggests, so the website’s build has a renderer for
+  `gganimate` (without one, `gganimate` returns nothing when knitting).
+  They are run only when pkgdown builds the site; elsewhere, such as in
+  the vignette installed from CRAN, only their code is shown.
 - New function
   [`plot_contour()`](https://richardgeveritt.github.io/ggsmc/reference/plot_contour.md)
   for contour plots of the (weighted) joint density of two parameters,
