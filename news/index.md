@@ -6,8 +6,8 @@
   [`summarise_output()`](https://richardgeveritt.github.io/ggsmc/reference/summarise_output.md):
   for each target, parameter and dimension, the weighted mean, standard
   deviation and quantiles of the points, and the effective sample size
-  of their weights, as a data frame. With MCMC output (`mcmc = TRUE`)
-  the chains are pooled.
+  of their weights, as a data frame. (For MCMC output,
+  `summarise_mcmc()` in the ggilike package.)
 - New function
   [`plot_ess()`](https://richardgeveritt.github.io/ggsmc/reference/plot_ess.md)
   plots the effective sample size of the weights against the target

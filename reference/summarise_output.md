@@ -4,8 +4,8 @@ For each target (and external target, if present), each parameter and
 each of its dimensions, the weighted mean, standard deviation and
 quantiles of the points, and the effective sample size of their weights.
 Output with no LogWeight column (such as the output of an ensemble
-Kalman method), output from MCMC, or use_weights=FALSE, gives every
-point the same weight.
+Kalman method), or use_weights=FALSE, gives every point the same weight.
+For the output of MCMC, see summarise_mcmc in the ggilike package.
 
 ## Usage
 
@@ -16,8 +16,7 @@ summarise_output(
   probs = c(0.025, 0.5, 0.975),
   target = NULL,
   external_target = NULL,
-  use_weights = TRUE,
-  mcmc = FALSE
+  use_weights = TRUE
 )
 ```
 
@@ -25,8 +24,8 @@ summarise_output(
 
 - output:
 
-  Output from the SMC, importance sampling, EnK or MCMC algorithm, in
-  tidy format.
+  Output from the SMC, importance sampling or EnK algorithm, in tidy
+  format.
 
 - parameters:
 
@@ -50,12 +49,6 @@ summarise_output(
 
   (optional) If FALSE, will ignore particle weights. If TRUE, will use
   the particle weights. (defaults to TRUE)
-
-- mcmc:
-
-  (optional) If TRUE, the user is indicating that the output is from an
-  MCMC algorithm: every point has the same weight, and the chains and
-  iterations are pooled. (default is FALSE)
 
 ## Value
 

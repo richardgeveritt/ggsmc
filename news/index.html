@@ -38,7 +38,7 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="ggsmc-030">ggsmc 0.3.0<a class="anchor" aria-label="anchor" href="#ggsmc-030"></a></h2>
-<ul><li>New function <code><a href="../reference/summarise_output.html">summarise_output()</a></code>: for each target, parameter and dimension, the weighted mean, standard deviation and quantiles of the points, and the effective sample size of their weights, as a data frame. With MCMC output (<code>mcmc = TRUE</code>) the chains are pooled.</li>
+<ul><li>New function <code><a href="../reference/summarise_output.html">summarise_output()</a></code>: for each target, parameter and dimension, the weighted mean, standard deviation and quantiles of the points, and the effective sample size of their weights, as a data frame. (For MCMC output, <code>summarise_mcmc()</code> in the ggilike package.)</li>
 <li>New function <code><a href="../reference/plot_ess.html">plot_ess()</a></code> plots the effective sample size of the weights against the target (optionally relative to the number of points), with one line per external target when there are several.</li>
 <li>
 <code><a href="../reference/plot_time_series.html">plot_time_series()</a></code> gains an <code>intervals</code> argument, e.g. <code>intervals = c(0.05, 0.95)</code>: instead of one line per point, it plots the weighted mean at each index with a band between the weighted quantiles, for one target (the last, if <code>target</code> is not given). This stays readable with many particles. Without <code>intervals</code> (the default) the plot is unchanged: one line per point.</li>
