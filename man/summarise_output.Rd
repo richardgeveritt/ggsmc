@@ -10,12 +10,11 @@ summarise_output(
   probs = c(0.025, 0.5, 0.975),
   target = NULL,
   external_target = NULL,
-  use_weights = TRUE,
-  mcmc = FALSE
+  use_weights = TRUE
 )
 }
 \arguments{
-\item{output}{Output from the SMC, importance sampling, EnK or MCMC algorithm, in tidy format.}
+\item{output}{Output from the SMC, importance sampling or EnK algorithm, in tidy format.}
 
 \item{parameters}{(optional) The parameters to summarise. (default is all parameters)}
 
@@ -26,8 +25,6 @@ summarise_output(
 \item{external_target}{(optional) The external target to summarise. (default is all external targets, or to ignore if the column is not present)}
 
 \item{use_weights}{(optional) If FALSE, will ignore particle weights. If TRUE, will use the particle weights. (defaults to TRUE)}
-
-\item{mcmc}{(optional) If TRUE, the user is indicating that the output is from an MCMC algorithm: every point has the same weight, and the chains and iterations are pooled. (default is FALSE)}
 }
 \value{
 A data frame with one row per target (and external target), parameter and dimension: the columns ExternalTarget (if present), Target (if present), ParameterName and Dimension, then Mean, SD, a column per quantile (named Q2.5, Q50, Q97.5, ...) and ESS.
@@ -36,8 +33,9 @@ A data frame with one row per target (and external target), parameter and dimens
 For each target (and external target, if present), each parameter and each
 of its dimensions, the weighted mean, standard deviation and quantiles of
 the points, and the effective sample size of their weights. Output with no
-LogWeight column (such as the output of an ensemble Kalman method), output
-from MCMC, or use_weights=FALSE, gives every point the same weight.
+LogWeight column (such as the output of an ensemble Kalman method), or
+use_weights=FALSE, gives every point the same weight. For the output of
+MCMC, see summarise_mcmc in the ggilike package.
 }
 \details{
 The weights are normalised within each target. The standard deviation is

@@ -44,15 +44,11 @@ test_that("summarise_output treats output with no LogWeight column (EnK) as equa
   expect_equal(summary$ESS, c(20, 20))
 })
 
-test_that("summarise_output with use_weights = FALSE or mcmc = TRUE ignores the weights", {
+test_that("summarise_output with use_weights = FALSE ignores the weights", {
   output = as.data.frame(mixture_25_particles)
   unweighted = summarise_output(output, target = 1, use_weights = FALSE)
   expect_equal(unweighted$Mean, mean(output$Value[output$Target == 1]))
   expect_equal(unweighted$ESS, 25)
-  pooled = summarise_output(output, mcmc = TRUE)
-  expect_equal(nrow(pooled), 1)
-  expect_false("Target" %in% names(pooled))
-  expect_equal(pooled$Mean, mean(output$Value))
 })
 
 test_that("summarise_output refuses what it cannot summarise", {

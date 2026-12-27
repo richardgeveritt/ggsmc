@@ -1,6 +1,6 @@
 # ggsmc 0.3.0
 
-* New function `summarise_output()`: for each target, parameter and dimension, the weighted mean, standard deviation and quantiles of the points, and the effective sample size of their weights, as a data frame. With MCMC output (`mcmc = TRUE`) the chains are pooled.
+* New function `summarise_output()`: for each target, parameter and dimension, the weighted mean, standard deviation and quantiles of the points, and the effective sample size of their weights, as a data frame. (For MCMC output, `summarise_mcmc()` in the ggilike package.)
 * New function `plot_ess()` plots the effective sample size of the weights against the target (optionally relative to the number of points), with one line per external target when there are several.
 * `plot_time_series()` gains an `intervals` argument, e.g. `intervals = c(0.05, 0.95)`: instead of one line per point, it plots the weighted mean at each index with a band between the weighted quantiles, for one target (the last, if `target` is not given). This stays readable with many particles. Without `intervals` (the default) the plot is unchanged: one line per point.
 * New function `plot_filter()` plots, for each parameter and dimension in its own panel, the weighted mean at each target with a band between two weighted quantiles: for the output of a particle filter or an ensemble Kalman filter, whose targets are the time steps, the filtering distribution over time.

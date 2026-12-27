@@ -87,8 +87,9 @@ weighted_summary <- function(output, by, probs, use_weights)
 #' For each target (and external target, if present), each parameter and each
 #' of its dimensions, the weighted mean, standard deviation and quantiles of
 #' the points, and the effective sample size of their weights. Output with no
-#' LogWeight column (such as the output of an ensemble Kalman method), output
-#' from MCMC, or use_weights=FALSE, gives every point the same weight.
+#' LogWeight column (such as the output of an ensemble Kalman method), or
+#' use_weights=FALSE, gives every point the same weight. For the output of
+#' MCMC, see summarise_mcmc in the ggilike package.
 #'
 #' The weights are normalised within each target. The standard deviation is
 #' that of the weighted empirical distribution, \eqn{\sqrt{\sum_i w_i (x_i -
@@ -98,13 +99,12 @@ weighted_summary <- function(output, by, probs, use_weights)
 #' same as quantile(type=1)). The effective sample size is
 #' \eqn{1/\sum_i w_i^2}{1/sum_i w_i^2} for normalised weights \eqn{w_i}.
 #'
-#' @param output Output from the SMC, importance sampling, EnK or MCMC algorithm, in tidy format.
+#' @param output Output from the SMC, importance sampling or EnK algorithm, in tidy format.
 #' @param parameters (optional) The parameters to summarise. (default is all parameters)
 #' @param probs (optional) The probabilities of the quantiles to report. (default is c(0.025,0.5,0.975))
 #' @param target (optional) The target to summarise. (default is all targets)
 #' @param external_target (optional) The external target to summarise. (default is all external targets, or to ignore if the column is not present)
 #' @param use_weights (optional) If FALSE, will ignore particle weights. If TRUE, will use the particle weights. (defaults to TRUE)
-#' @param mcmc (optional) If TRUE, the user is indicating that the output is from an MCMC algorithm: every point has the same weight, and the chains and iterations are pooled. (default is FALSE)
 #' @return A data frame with one row per target (and external target), parameter and dimension: the columns ExternalTarget (if present), Target (if present), ParameterName and Dimension, then Mean, SD, a column per quantile (named Q2.5, Q50, Q97.5, ...) and ESS.
 #' @export
 summarise_output = function(output,
@@ -112,8 +112,7 @@ summarise_output = function(output,
                             probs=c(0.025,0.5,0.975),
                             target=NULL,
                             external_target=NULL,
-                            use_weights=TRUE,
-                            mcmc=FALSE)
+                            use_weights=TRUE)
 {
   check_required_arguments(match.call(),c("output"))
 
@@ -143,18 +142,11 @@ summarise_output = function(output,
   }
   check_parameters_in_output(output,parameters)
 
-  if (mcmc==TRUE)
-  {
-    use_weights = FALSE
-  }
-
   output_to_use = as.data.frame(extract_target_data(output,target,external_target,FALSE)[[1]])
   output_to_use = output_to_use[output_to_use$ParameterName %in% parameters,,drop=FALSE]
 
-  # With MCMC output, every stored point of every chain is pooled; otherwise
-  # each target (and external target) is summarised separately.
-  by = if (mcmc) c("ExternalTarget","ParameterName","Dimension") else c("ExternalTarget","Target","ParameterName","Dimension")
-  return(weighted_summary(output_to_use,by,probs,use_weights))
+  # each target (and external target) is summarised separately
+  return(weighted_summary(output_to_use,c("ExternalTarget","Target","ParameterName","Dimension"),probs,use_weights))
 }
 
 #' Plot the effective sample size of the weights at each target from algorithm output.
